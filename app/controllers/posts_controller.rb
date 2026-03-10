@@ -23,7 +23,7 @@ class PostsController < ApplicationController
       @post = Post.new
       @post["body"] = params["body"]
       @post["image"] = params["image"]
-      # @post.uploaded_image.attach(params["uploaded_image"])
+      @post.uploaded_image.attach(params["uploaded_image"]) #this is a build in method for post. The .attach is from the active_storage library
       @post["user_id"] = @user["id"]
       @post.save
     else
